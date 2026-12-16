@@ -27,10 +27,11 @@ const money = n => '$'+n.toLocaleString('es-CL');
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap" rel="stylesheet"/>
 <style>
 :root{font-family:'DM Sans',sans-serif;color:#252821;background:#eeeae3;font-synthesis:none}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}a{color:inherit}h1,h2,h3,p{margin-top:0}.page{max-width:760px;margin:auto;background:#f7f4ee;min-height:100vh;box-shadow:0 0 55px #00000012}.serif,h1,h2{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400}.hero{position:relative;min-height:360px;color:#fff;background:#3d4135;overflow:hidden}.hero-photo{display:block;width:100%;height:auto}.hero-content{position:relative;z-index:1;padding:34px 30px 28px;max-width:450px}.eyebrow{font-size:.69rem;letter-spacing:.18em;line-height:1.6;text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(5rem,15vw,7rem);line-height:.9;margin:16px 0 0;letter-spacing:-.035em}.hero .cafe{font-family:Georgia,serif;font-size:2rem;font-style:italic}.details{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;font-size:.85rem}.details strong{display:block;font-weight:700}.details span{display:block;opacity:.85}.body{padding:0 22px 28px}.tabs{display:flex;gap:7px;overflow:auto;scrollbar-width:none;position:sticky;top:0;background:#f7f4ee;z-index:3;padding:14px 0}.tabs a{flex:none;text-decoration:none;padding:10px 18px;border:1px solid #dcded5;border-radius:30px;font-size:.84rem}.tabs a[aria-current="location"]{background:#263b2b;color:white;border-color:#263b2b}.feature{background:#293b2c;border-radius:22px;overflow:hidden;color:#fff;margin:8px 0 27px}.feature-text{padding:24px}.feature h2{font-size:clamp(2rem,6vw,3rem);line-height:1.02;margin:12px 0}.feature p{font-size:.83rem;line-height:1.55;color:#e6e7df}.feature .price{font-family:Georgia,serif;font-size:1.7rem}.section{scroll-margin-top:75px;margin-top:25px}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid #d8d5cd;padding-bottom:8px;margin-bottom:7px}.section h2{font-size:3rem;margin:0;line-height:1}.section-head small{text-align:right;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:#777b70}.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid #e0ded6;align-items:center}.item:last-child{border-bottom:0}.item h3{font-size:.91rem;margin:0 0 4px;font-weight:700}.item p{font-size:.76rem;color:#7d8078;line-height:1.4;margin:0}.item .price{font-size:.84rem;white-space:nowrap;align-self:start;padding-top:4px;font-weight:600}.badge{display:inline-block;margin-top:6px;border-radius:30px;padding:3px 9px;background:#e1e6da;color:#425a42;font-size:.65rem}.notice{background:#e9e9e2;padding:15px 18px;border-radius:14px;font-size:.79rem;margin:18px 0 26px;color:#475449}.footer-card{border-radius:22px;overflow:hidden;background:#243629;color:#fff;margin-top:27px}.footer-content{padding:22px}.footer-card h2{font-size:2.35rem;line-height:1.05;margin:0 0 10px}.footer-card p{font-size:.8rem;line-height:1.5;color:#e5e6dd}.footer-card a{display:inline-block;text-decoration:none;border:1px solid #ffffffaa;border-radius:30px;padding:10px 13px;font-size:.75rem}.disclaimer{text-align:center;color:#797a70;font-size:.69rem;margin:25px 0 4px}@media(min-width:650px){.hero{min-height:420px}.hero-content{padding:45px}.body{padding:0 34px 34px}.item{gap:18px}.feature-text{padding:30px}}@media(max-width:370px){.body{padding:0 15px 20px}.feature-text{padding:18px}.feature h2{font-size:1.9rem}.item{gap:8px}.item h3{font-size:.82rem}.item .price{font-size:.76rem}.section h2{font-size:2.55rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wifi{display:flex;gap:12px;align-items:baseline;margin:16px 0;font-size:.85rem}.wifi span{opacity:.8}.hero{min-height:0}.hero-content{padding-bottom:34px}@media(min-width:650px){.hero{min-height:0}}
 </style>
 </head>
 <body><div class="page">
-<header class="hero"><div class="hero-content"><div class="eyebrow">Café de especialidad<br/>en Valparaíso</div><h1>Bruma</h1><div class="cafe">café</div><div class="details"><div><span>◷ &nbsp; Hoy abrimos</span><strong>8:00 a 19:00</strong></div><div><span>⌁ &nbsp; Wi-Fi</span><strong>bruma2026</strong></div></div></div></header>
+<header class="hero"><div class="hero-content"><div class="eyebrow">Café de especialidad<br/>en Valparaíso</div><h1>Bruma</h1><div class="cafe">café</div></div></header>
   <Image
     class="hero-photo"
     src={hero}
@@ -48,7 +49,7 @@ const money = n => '$'+n.toLocaleString('es-CL');
 <section class="section" id="cafe"><div class="section-head"><h2>Café</h2><small>Granos tostados en Valparaíso</small></div>{cafe.slice(0,-1).map(item=><article class="item"><div><h3>{item.name}</h3><p>{item.desc}</p>{item.badge&&<span class="badge">{item.badge}</span>}</div><span class="price">{money(item.price)}</span></article>)}</section>
 <div class="notice">♧ &nbsp; Cambia a leche de avena o almendras por +$500</div>
 <section class="section" id="frio"><div class="section-head"><h2>Frío</h2><small>Bebidas frías</small></div>{cafe.slice(-1).map(item=><article class="item"><div><h3>{item.name}</h3><p>{item.desc}</p>{item.badge&&<span class="badge">{item.badge}</span>}</div><span class="price">{money(item.price)}</span></article>)}</section><section class="section" id="pasteleria"><div class="section-head"><h2>Pastelería</h2><small>Preparaciones de la casa</small></div>{comida.slice(0,-1).map(item=><article class="item"><div><h3>{item.name}</h3><p>{item.desc}</p>{item.badge&&<span class="badge">{item.badge}</span>}</div><span class="price">{money(item.price)}</span></article>)}</section>
-<section class="section" id="brunch"><div class="section-head"><h2>Brunch</h2><small>Preparaciones de la casa</small></div>{comida.slice(-1).map(item=><article class="item"><div><h3>{item.name}</h3><p>{item.desc}</p>{item.badge&&<span class="badge">{item.badge}</span>}</div><span class="price">{money(item.price)}</span></article>)}</section><footer class="footer-card"><div class="footer-content"><h2>Pide en la barra</h2><p>Dinos tu número de mesa y te llevamos todo. Pagas al final, sin apuro.</p><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Ver Instagram ↗</a></div></footer>
+<section class="section" id="brunch"><div class="section-head"><h2>Brunch</h2><small>Preparaciones de la casa</small></div>{comida.slice(-1).map(item=><article class="item"><div><h3>{item.name}</h3><p>{item.desc}</p>{item.badge&&<span class="badge">{item.badge}</span>}</div><span class="price">{money(item.price)}</span></article>)}</section><footer class="footer-card"><div class="footer-content"><h2>Pide en la barra</h2><p>Dinos tu número de mesa y te llevamos todo. Pagas al final, sin apuro.</p><div class="wifi"><span>Wi-Fi</span><strong>bruma2026</strong></div><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Ver Instagram ↗</a></div></footer>
 <p class="disclaimer">Menú de demostración · Negocio, precios y contacto ficticios</p>
 </div></div><script is:inline>
 const nav = document.querySelector('nav');
@@ -58,14 +59,20 @@ function activate(index) {
   links.forEach((link,i) => { if(i===index) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current'); });
 }
 let pending = false;
+let selected = null;
+let settle;
+function release(){ selected = null; clearTimeout(settle); }
+window.addEventListener("wheel",release,{passive:true});
+window.addEventListener("touchstart",release,{passive:true});
 function sync() {
   pending = false;
+  if(selected !== null) { activate(selected); clearTimeout(settle); settle=setTimeout(release,180); return; }
   let active = 0;
   sections.forEach((section,i) => { if(section && section.getBoundingClientRect().top <= nav.getBoundingClientRect().bottom + 24) active=i; });
   if(window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) active=links.length-1;
   activate(active);
 }
-links.forEach((link,i)=>link.addEventListener('click',()=>activate(i)));
+links.forEach((link,i)=>link.addEventListener('click',()=>{selected=i;activate(i);clearTimeout(settle);settle=setTimeout(release,1200);}));
 window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(sync);}}, {passive:true});
 window.addEventListener('resize',sync);
 window.addEventListener('load',sync);

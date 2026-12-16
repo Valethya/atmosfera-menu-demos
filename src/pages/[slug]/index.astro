@@ -14,7 +14,7 @@ const money = n => '$' + n.toLocaleString('es-CL');
   object-fit: cover;
   object-position: center 56%;
 }
-nav{display:flex;gap:10px;overflow-x:auto;position:sticky;top:0;padding:14px 0;background:var(--menu-bg);z-index:2}nav a{white-space:nowrap;text-decoration:none;border:1px solid currentColor;border-radius:30px;padding:10px 17px;font-size:.85rem}nav a:hover,nav a[aria-current="location"]{background:var(--accent);color:white}section{padding-top:48px;scroll-margin-top:76px}h2{font-size:clamp(2.6rem,7vw,4.5rem);letter-spacing:-.065em;margin:0 0 22px}.bruma h2{font-family:Georgia,serif;font-weight:400}.fuego h2{text-transform:uppercase}.item{display:flex;justify-content:space-between;gap:18px;border-top:1px solid currentColor;padding:20px 0}.item h3{font-size:1.15rem;margin:0 0 7px}.item p{margin:0;opacity:.72;font-size:.91rem;line-height:1.5}.price{white-space:nowrap;font-weight:800;font-size:1.05rem}.fuego .price{color:var(--accent)}footer{border-top:1px solid currentColor;padding:30px 0 45px;font-size:.85rem;line-height:1.8}footer a{font-weight:bold}.notice{opacity:.65;font-size:.75rem}@media(min-width:750px){.ornament{height:270px}.item{padding:25px 0}}
+nav{display:flex;gap:10px;overflow-x:auto;position:sticky;top:0;padding:14px 0;background:#171714;z-index:20;isolation:isolate}body.bruma nav{background:#eae9df}nav a{flex:none;white-space:nowrap;text-decoration:none;border:1px solid currentColor;border-radius:30px;padding:10px 17px;font-size:.85rem}nav a:hover,nav a[aria-current="location"]{background:var(--accent);color:white}section{padding-top:48px;scroll-margin-top:76px}h2{font-size:clamp(2.6rem,7vw,4.5rem);letter-spacing:-.065em;margin:0 0 22px}.bruma h2{font-family:Georgia,serif;font-weight:400}.fuego h2{text-transform:uppercase}.item{display:flex;justify-content:space-between;gap:18px;border-top:1px solid currentColor;padding:20px 0}.item h3{font-size:1.15rem;margin:0 0 7px}.item p{margin:0;opacity:.72;font-size:.91rem;line-height:1.5}.price{white-space:nowrap;font-weight:800;font-size:1.05rem}.fuego .price{color:var(--accent)}footer{border-top:1px solid currentColor;padding:30px 0 45px;font-size:.85rem;line-height:1.8}footer a{font-weight:bold}.notice{opacity:.65;font-size:.75rem}@media(min-width:750px){.ornament{height:270px}.item{padding:25px 0}}
 </style></head><body class={menu.theme}><div class="wrap"><header><div class="logo">{menu.name}</div><div class="tag">{menu.subtitle}</div></header><main><div class="hero"><div class="eyebrow">Nuestro menú / 2026</div><h1>{menu.intro}</h1><p>{menu.description}</p></div>
 {menu.theme === 'fuego' ? (
   <img
@@ -37,14 +37,20 @@ function activate(index) {
   links.forEach((link,i) => { if(i===index) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current'); });
 }
 let pending = false;
+let selected = null;
+let settle;
+function release(){ selected = null; clearTimeout(settle); }
+window.addEventListener("wheel",release,{passive:true});
+window.addEventListener("touchstart",release,{passive:true});
 function sync() {
   pending = false;
+  if(selected !== null) { activate(selected); clearTimeout(settle); settle=setTimeout(release,180); return; }
   let active = 0;
   sections.forEach((section,i) => { if(section && section.getBoundingClientRect().top <= nav.getBoundingClientRect().bottom + 24) active=i; });
   if(window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) active=links.length-1;
   activate(active);
 }
-links.forEach((link,i)=>link.addEventListener('click',()=>activate(i)));
+links.forEach((link,i)=>link.addEventListener('click',()=>{selected=i;activate(i);clearTimeout(settle);settle=setTimeout(release,1200);}));
 window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(sync);}}, {passive:true});
 window.addEventListener('resize',sync);
 window.addEventListener('load',sync);
